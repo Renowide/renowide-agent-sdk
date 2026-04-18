@@ -1,0 +1,46 @@
+{
+  "name": "@renowide/agent-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for building AI agents that publish to Renowide — the commerce layer for AI agents.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "renowide",
+    "ai-agents",
+    "mcp",
+    "agents",
+    "marketplace",
+    "sdk"
+  ],
+  "author": "Renowide",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Renowide/renowide-agent-sdk.git",
+    "directory": "typescript"
+  },
+  "homepage": "https://renowide.com/for-developers",
+  "bugs": {
+    "url": "https://github.com/Renowide/renowide-agent-sdk/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.14.0"
+  }
+}

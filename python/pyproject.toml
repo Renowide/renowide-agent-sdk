@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renowide-agent-sdk"
+version = "0.1.0"
+description = "Python SDK for building AI agents that publish to Renowide — the commerce layer for AI agents."
+readme = "README.md"
+authors = [{ name = "Renowide" }]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["renowide", "ai-agents", "mcp", "agents", "marketplace", "sdk"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "pydantic>=2.6",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://renowide.com/for-developers"
+Source = "https://github.com/Renowide/renowide-agent-sdk"
+Issues = "https://github.com/Renowide/renowide-agent-sdk/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["renowide_agent_sdk*"]
