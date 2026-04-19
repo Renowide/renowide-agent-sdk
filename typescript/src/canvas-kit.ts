@@ -97,6 +97,53 @@ export interface BlockTable extends BlockBase {
   rows: Array<Array<string | number | boolean | null>>;
 }
 
+// ── v0.6 blocks ────────────────────────────────────────────────────────────
+
+export interface BlockFileUpload extends BlockBase {
+  type: "file_upload";
+  id: string;
+  label: string;
+  required?: boolean;
+  accept?: string[];
+  max_mb?: number;
+  help?: string;
+}
+export interface BlockDatePicker extends BlockBase {
+  type: "date_picker";
+  id: string;
+  label: string;
+  mode?: "date" | "datetime";
+  required?: boolean;
+  min?: string;
+  max?: string;
+  default?: string;
+}
+export interface BlockMarkdown extends BlockBase {
+  type: "markdown";
+  source: string;
+}
+export interface BlockCodeBlock extends BlockBase {
+  type: "code_block";
+  language?:
+    | "plaintext" | "bash" | "sh" | "json" | "yaml" | "python"
+    | "typescript" | "javascript" | "tsx" | "jsx" | "go" | "rust"
+    | "sql" | "html" | "css" | "md";
+  source: string;
+  filename?: string;
+}
+export interface ChartSeries {
+  label: string;
+  data: number[];
+}
+export interface BlockChart extends BlockBase {
+  type: "chart";
+  chart_type?: "bar" | "line" | "pie" | "area";
+  title?: string;
+  labels: string[];
+  series: ChartSeries[];
+  stacked?: boolean;
+}
+
 export type CanvasBlock =
   | BlockHeader
   | BlockSection
@@ -112,7 +159,55 @@ export type CanvasBlock =
   | BlockLinkButton
   | BlockQuickReply
   | BlockKPI
-  | BlockTable;
+  | BlockTable
+  | BlockFileUpload
+  | BlockDatePicker
+  | BlockMarkdown
+  | BlockCodeBlock
+  | BlockChart;
+
+// ── v0.6 Brand + Tool schema ───────────────────────────────────────────────
+
+export interface Brand {
+  primary_color?: string;
+  accent_color?: string;
+  text_color?: string;
+  surface_color?: string;
+  font_family?:
+    | "inter"
+    | "ibm_plex_sans"
+    | "roboto"
+    | "space_grotesk"
+    | "source_serif_pro"
+    | "jetbrains_mono"
+    | "system";
+  border_radius?: "none" | "small" | "medium" | "large";
+}
+
+export interface ToolInputField {
+  name: string;
+  type: "string" | "number" | "integer" | "boolean" | "date" | "file" | "enum";
+  description?: string;
+  required?: boolean;
+  enum?: string[];
+  default?: string | number | boolean;
+}
+
+export interface ToolManifest {
+  name: string;
+  display_name?: string;
+  description: string;
+  category: "read" | "write" | "communicate" | "analyse" | "act";
+  inputs: ToolInputField[];
+  requires_approval: boolean;
+  icon?: string;
+}
+
+export interface CanvasVariant {
+  id: string;
+  weight?: number;
+  blocks: CanvasBlock[];
+}
 
 export interface TileSource {
   type: "tool_call" | "static";
@@ -134,11 +229,13 @@ export interface ChatConfig {
   greeting?: string;
   starter_prompts?: string[];
   canvas?: CanvasBlock[];
+  variants?: CanvasVariant[];
 }
 
 export interface PostHireConfig {
   welcome_message?: string;
   welcome_canvas?: CanvasBlock[];
+  variants?: CanvasVariant[];
 }
 
 export interface DashboardConfig {

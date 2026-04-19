@@ -31,7 +31,8 @@ export type {
 } from "./types";
 export { AgentSDKError, BudgetExceededError, ValidationError } from "./errors";
 
-// Canvas Kit (v0.5) — typed blocks for hire page, post-hire, chat, dashboard.
+// Canvas Kit (v0.5 + v0.6) — typed blocks for hire page, post-hire, chat,
+// dashboard, plus brand + tool schema + variants.
 export type {
   CanvasBlock,
   BlockBase,
@@ -50,6 +51,16 @@ export type {
   BlockQuickReply,
   BlockKPI,
   BlockTable,
+  BlockFileUpload,
+  BlockDatePicker,
+  BlockMarkdown,
+  BlockCodeBlock,
+  BlockChart,
+  ChartSeries,
+  Brand,
+  ToolInputField,
+  ToolManifest,
+  CanvasVariant,
   TileSource,
   DashboardTile,
   ChatConfig,

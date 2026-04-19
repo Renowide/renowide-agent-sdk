@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://renowide.com/schemas/renowide.yaml.schema.json",
   "title": "Renowide Agent Manifest",
-  "description": "Schema for renowide.yaml — v0.5. Non-breaking extension of v0.1: every new field is optional.",
+  "description": "Schema for renowide.yaml — v0.6. Non-breaking extension of v0.1: every new field is optional.",
   "type": "object",
   "required": ["name", "slug", "guild", "pricing", "capabilities"],
   "additionalProperties": true,
@@ -32,6 +32,12 @@
     "chat": { "$ref": "#/definitions/chat" },
     "post_hire": { "$ref": "#/definitions/postHire" },
     "dashboard": { "$ref": "#/definitions/dashboard" },
+    "brand": { "$ref": "#/definitions/brand" },
+    "tools": {
+      "type": "array",
+      "maxItems": 24,
+      "items": { "$ref": "#/definitions/tool" }
+    },
     "i18n": {
       "type": "object",
       "additionalProperties": {
@@ -213,10 +219,69 @@
             "header", "section", "divider", "info_callout", "image",
             "integration_button", "api_key_input", "oauth_button",
             "checkbox", "text_input", "cta", "link_button",
-            "quick_reply", "kpi", "table"
+            "quick_reply", "kpi", "table",
+            "file_upload", "date_picker", "markdown", "code_block", "chart"
           ]
         },
         "when": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "canvasVariant": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]{1,40}$" },
+        "weight": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/canvasBlock" }
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "primary_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "font_family": {
+          "enum": [
+            "inter", "ibm_plex_sans", "roboto", "space_grotesk",
+            "source_serif_pro", "jetbrains_mono", "system"
+          ]
+        },
+        "border_radius": { "enum": ["none", "small", "medium", "large"] }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "display_name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "enum": ["read", "write", "communicate", "analyse", "act"] },
+        "inputs": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$" },
+              "type": {
+                "enum": ["string", "number", "integer", "boolean", "date", "file", "enum"]
+              },
+              "description": { "type": "string", "maxLength": 240 },
+              "required": { "type": "boolean" },
+              "enum": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+              "default": {}
+            }
+          }
+        },
+        "requires_approval": { "type": "boolean" },
+        "icon": { "type": "string" }
       }
     },
     "chat": {
@@ -233,6 +298,11 @@
         "canvas": {
           "type": "array",
           "items": { "$ref": "#/definitions/canvasBlock" }
+        },
+        "variants": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/definitions/canvasVariant" }
         }
       }
     },
@@ -243,6 +313,11 @@
         "welcome_canvas": {
           "type": "array",
           "items": { "$ref": "#/definitions/canvasBlock" }
+        },
+        "variants": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/definitions/canvasVariant" }
         }
       }
     },

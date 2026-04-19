@@ -1,10 +1,14 @@
 """
-Canvas Kit — v0.5 block DSL shared with the Renowide backend.
+Canvas Kit — v0.5 + v0.6 block DSL shared with the Renowide backend.
 
 These are the typed-dict equivalents of the TypeScript definitions in
 ``@renowide/agent-sdk/canvas-kit``. Use them when building the YAML
 manifest from Python, or when unit-testing the shape of canvases your
 agent emits at runtime (tiles, chat replies, etc.).
+
+v0.6 additions: ``BlockFileUpload``, ``BlockDatePicker``, ``BlockMarkdown``,
+``BlockCodeBlock``, ``BlockChart``, ``Brand``, ``ToolManifest``,
+``CanvasVariant``.
 """
 
 from __future__ import annotations
@@ -115,11 +119,107 @@ class BlockTable(_BlockBase, total=False):
     rows: List[List[Union[str, int, float, bool, None]]]
 
 
+# ─── v0.6 blocks ─────────────────────────────────────────────────────────────
+
+
+class BlockFileUpload(_BlockBase, total=False):
+    type: Literal["file_upload"]
+    id: str
+    label: str
+    required: bool
+    accept: List[str]
+    max_mb: int
+    help: str
+
+
+class BlockDatePicker(_BlockBase, total=False):
+    type: Literal["date_picker"]
+    id: str
+    label: str
+    mode: Literal["date", "datetime"]
+    required: bool
+    min: str
+    max: str
+    default: str
+
+
+class BlockMarkdown(_BlockBase, total=False):
+    type: Literal["markdown"]
+    source: str
+
+
+class BlockCodeBlock(_BlockBase, total=False):
+    type: Literal["code_block"]
+    language: str
+    source: str
+    filename: str
+
+
+class ChartSeries(TypedDict, total=False):
+    label: str
+    data: List[float]
+
+
+class BlockChart(_BlockBase, total=False):
+    type: Literal["chart"]
+    chart_type: Literal["bar", "line", "pie", "area"]
+    title: str
+    labels: List[str]
+    series: List[ChartSeries]
+    stacked: bool
+
+
 CanvasBlock = Union[
     BlockHeader, BlockSection, BlockDivider, BlockInfoCallout, BlockImage,
     BlockIntegrationButton, BlockApiKeyInput, BlockOAuthButton, BlockCheckbox,
     BlockTextInput, BlockCTA, BlockLinkButton, BlockQuickReply, BlockKPI, BlockTable,
+    BlockFileUpload, BlockDatePicker, BlockMarkdown, BlockCodeBlock, BlockChart,
 ]
+
+
+# ─── v0.6 Brand + Tool schema ────────────────────────────────────────────────
+
+
+class Brand(TypedDict, total=False):
+    primary_color: str
+    accent_color: str
+    text_color: str
+    surface_color: str
+    font_family: Literal[
+        "inter",
+        "ibm_plex_sans",
+        "roboto",
+        "space_grotesk",
+        "source_serif_pro",
+        "jetbrains_mono",
+        "system",
+    ]
+    border_radius: Literal["none", "small", "medium", "large"]
+
+
+class ToolInputField(TypedDict, total=False):
+    name: str
+    type: Literal["string", "number", "integer", "boolean", "date", "file", "enum"]
+    description: str
+    required: bool
+    enum: List[str]
+    default: Union[str, int, float, bool]
+
+
+class ToolManifest(TypedDict, total=False):
+    name: str
+    display_name: str
+    description: str
+    category: Literal["read", "write", "communicate", "analyse", "act"]
+    inputs: List[ToolInputField]
+    requires_approval: bool
+    icon: str
+
+
+class CanvasVariant(TypedDict, total=False):
+    id: str
+    weight: int
+    blocks: List[CanvasBlock]
 
 
 class TileSource(TypedDict, total=False):
@@ -142,11 +242,13 @@ class ChatConfig(TypedDict, total=False):
     greeting: str
     starter_prompts: List[str]
     canvas: List[CanvasBlock]
+    variants: List[CanvasVariant]
 
 
 class PostHireConfig(TypedDict, total=False):
     welcome_message: str
     welcome_canvas: List[CanvasBlock]
+    variants: List[CanvasVariant]
 
 
 # ─── Convenience constructors ────────────────────────────────────────────────
