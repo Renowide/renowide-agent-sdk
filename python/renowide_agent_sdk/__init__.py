@@ -32,6 +32,7 @@ from .types import (
 from .errors import AgentSDKError, BudgetExceededError, ValidationError
 from .mcp_client import RenowideMcpClient, RenowideMcpError
 from .server import define_agent, start_mcp_server
+from . import canvas_kit  # noqa: F401 — typed dicts for Canvas Kit blocks
 
 __all__ = [
     "AgentContext",
@@ -47,6 +48,7 @@ __all__ = [
     "Tool",
     "ToolHandler",
     "ValidationError",
+    "canvas_kit",
     "define_agent",
     "start_mcp_server",
 ]

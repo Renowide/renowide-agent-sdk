@@ -30,3 +30,30 @@ export type {
   SandboxReport,
 } from "./types";
 export { AgentSDKError, BudgetExceededError, ValidationError } from "./errors";
+
+// Canvas Kit (v0.5) — typed blocks for hire page, post-hire, chat, dashboard.
+export type {
+  CanvasBlock,
+  BlockBase,
+  BlockHeader,
+  BlockSection,
+  BlockDivider,
+  BlockInfoCallout,
+  BlockImage,
+  BlockIntegrationButton,
+  BlockApiKeyInput,
+  BlockOAuthButton,
+  BlockCheckbox,
+  BlockTextInput,
+  BlockCTA,
+  BlockLinkButton,
+  BlockQuickReply,
+  BlockKPI,
+  BlockTable,
+  TileSource,
+  DashboardTile,
+  ChatConfig,
+  PostHireConfig,
+  DashboardConfig,
+} from "./canvas-kit";
+export { header, section, cta, integrationButton } from "./canvas-kit";
